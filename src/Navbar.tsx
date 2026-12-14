@@ -26,7 +26,7 @@ export default function Navbar({
         <nav className="w-full overflow-hidden fixed top-0 z-50 bg-black/30 backdrop-blur-md">
             <div className="relative w-full max-w-7xl mx-auto px-4 py-3 flex justify-between items-center text-white">
 
-                <div onClick={() => onScrollToHero}><img src="logo.png" alt="logo" className="w-10 h-10 cursor-pointer" /></div>
+                <div onClick={onScrollToHero}><img src="logo.png" alt="logo" className="w-10 h-10 cursor-pointer" /></div>
 
 
 

@@ -18,7 +18,8 @@ export default function About() {
                 <p className="text-base sm:text-[17px] text-gray-300 leading-relaxed pl-4 border-l-2 border-purple-700">
                     I'm <span className="text-white font-medium">Parth Dadhich</span>, a committed{" "}
                     <span className="text-purple-300 font-semibold">Full Stack Developer</span> and{" "}
-                    <span className="text-purple-300 font-semibold">Data Science enthusiast</span> currently pursuing a B.Tech in Computer Science (Data Science) at Bennett University.
+                    <span className="text-purple-300 font-semibold">Data Science enthusiast</span>, currently working as a Software Development Engineer at{" "}
+                    <span className="text-white font-medium">Transvolt Mobility</span>. I graduated in 2026 with a B.Tech in Computer Science (Data Science) from Bennett University.
                     <br /><br />
                     I specialize in building scalable, intelligent web applications using the{" "}
                     <span className="text-white font-medium">MERN stack</span>, complemented by modern tools like{" "}
@@ -31,9 +32,9 @@ export default function About() {
                     <span className="text-white font-medium">BlogBridge</span>, a full-stack blogging platform, and a{" "}
                     <span className="text-white font-medium">LangChain-powered Chrome extension</span> that generates context-aware cover letters and smart tooltips.
                     <br /><br />
-                    Beyond development, I have served as the{" "}
-                    <span className="text-white font-medium">Technical Head of CodeChef Bennett</span>, where I have led and organized several technical events and workshops. I am passionate about{" "}
-                    <span className="text-white font-medium">mentoring budding developers</span> and fostering a collaborative tech culture on campus.
+                    Beyond development, I served as the{" "}
+                    <span className="text-white font-medium">Technical Head of CodeChef Bennett</span>, where I led and organized several technical events and workshops. I am passionate about{" "}
+                    <span className="text-white font-medium">mentoring budding developers</span> and fostering a collaborative tech culture.
                 </p>
 
 

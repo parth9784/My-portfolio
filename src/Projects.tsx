@@ -52,7 +52,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
           {visibleProjects.map((project, index) => (
             <motion.div
-              onClick={() => window.open(project.link, "_blank")}
+              onClick={() => window.open(project.link, "_blank", "noopener,noreferrer")}
               key={index}
               whileHover={{ scale: 1.02 }}
               initial={{ opacity: 0, y: 40 }}
@@ -65,15 +65,14 @@ export default function Projects() {
 
               <div className="p-4">
                 <h3 className="text-base font-semibold text-purple-300">{project.title}</h3>
-                <p className="text-xs text-gray-400 block sm:hidden">Tap to explore</p>
-                <p className="text-xs text-gray-400 hidden sm:block">Hover to explore</p>
+                {/* Touch screens can't hover, so the description is shown on the card */}
+                <p className="text-xs text-gray-400 mt-2 [@media(hover:hover)]:hidden">{project.description}</p>
+                <p className="text-xs text-purple-400 mt-2 [@media(hover:hover)]:hidden">Tap to explore</p>
+                <p className="text-xs text-gray-400 hidden [@media(hover:hover)]:block">Hover to explore</p>
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileHover={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="absolute inset-0 bg-black/80 flex flex-col justify-center items-center text-center px-6 opacity-0 group-hover:opacity-100"
+              <div
+                className="absolute inset-0 bg-black/80 hidden [@media(hover:hover)]:flex flex-col justify-center items-center text-center px-6 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
               >
                 <h3 className="text-lg font-bold text-white mb-2">{project.title}</h3>
                 <p className="text-sm text-gray-300">{project.description}</p>
@@ -82,11 +81,12 @@ export default function Projects() {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
                   className="mt-4 inline-block px-4 py-2 text-sm font-semibold text-black bg-purple-400 rounded-full hover:bg-purple-500 transition"
                 >
                   View Project
                 </a>
-              </motion.div>
+              </div>
             </motion.div>
           ))}
         </div>
