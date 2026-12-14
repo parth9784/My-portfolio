@@ -25,3 +25,99 @@
   border-radius: 8px;
   border: 2px solid #0a0a23;
 }
+
+/* Stars */
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: white;
+  filter: blur(1px);
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  33% { transform: translateY(15px); opacity: 1; }
+  66% { transform: translateY(-15px); opacity: 0.5; }
+}
+
+/* Typing cursor */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: #c084fc;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Aurora behind the hero */
+.aurora {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to { transform: translate(12vw, 8vh) scale(1.2); }
+}
+
+/* Shooting stars: each one streaks during the first part of its cycle, then waits */
+.shooting-star {
+  position: absolute;
+  width: 110px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, white);
+  opacity: 0;
+  pointer-events: none;
+  animation: shoot linear infinite;
+}
+
+@keyframes shoot {
+  0% { transform: rotate(25deg) translateX(0); opacity: 0; }
+  2% { opacity: 1; }
+  12%, 100% { transform: rotate(25deg) translateX(450px); opacity: 0; }
+}
+
+/* Skills strip */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track ul {
+  display: flex;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .caret, .aurora, .marquee-track { animation: none; }
+  .shooting-star, .marquee-copy { display: none !important; }
+  .marquee { mask-image: none; }
+  .marquee-track { width: auto; }
+  .marquee-track ul { flex-wrap: wrap; justify-content: center; padding: 0 1.5rem; }
+}

@@ -1,5 +1,6 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
+import Reveal from "./Reveal";
 import { FileText } from 'lucide-react';
 // A job on the route. It lights up once the line, drawn to 70% of the screen height, reaches it.
 function Stop({ children }: { children: ReactNode }) {
@@ -75,13 +76,15 @@ export default function Experience() {
                         />
                     )}
 
-                    {[...timeline].reverse().map((item) => (
+                    {[...timeline].reverse().map((item, index) => (
                         <Stop key={item.title}>
+                        <Reveal delay={index * 0.1}>
                             <h3 className="text-lg text-white font-semibold ml-2">{item.title}</h3>
                             <span className="text-xs text-purple-300">{item.date} {item.link && <span><FileText onClick={() => {
                                 window.open(item.link, "_blank", "noopener,noreferrer");
                             }} size={16} className="inline-block ml-1 cursor-pointer" /></span>}</span>
                             {item.description && <p className="mt-2 text-sm text-gray-400 leading-relaxed">{item.description}</p>}
+                        </Reveal>
                         </Stop>
                     ))}
                 </div>

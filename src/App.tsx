@@ -1,5 +1,8 @@
 import './App.css';
 import { useRef } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Skills from './Skills';
+import BackToTop from './BackToTop';
 import Stars from './star';
 import Navbar from './Navbar';
 import Hero from './Hero';
@@ -23,6 +26,7 @@ function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative bg-gradient-to-b from-[#0a0a23] to-black min-h-screen scroll-smooth overflow-y-hidden">
       <Stars />
       <Navbar
@@ -41,6 +45,8 @@ function App() {
       <section ref={aboutRef}>
         <About />
       </section>
+
+      <Skills />
 
       <section ref={experienceRef}>
         <Experience />
@@ -61,7 +67,9 @@ function App() {
       </section>
 
       <Footer />
+      <BackToTop />
     </div>
+    </MotionConfig>
   );
 }
 

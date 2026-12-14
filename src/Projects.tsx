@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, type PointerEvent } from "react";
+import { motion, useReducedMotion, useSpring } from "framer-motion";
+import Reveal from "./Reveal";
 
 const projects = [
   {
@@ -40,25 +41,38 @@ const projects = [
   }
 ];
 
-export default function Projects() {
-  const [showAll, setShowAll] = useState(false);
-  const visibleProjects = showAll ? projects : projects.slice(0, 4);
+function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
+  const reduceMotion = useReducedMotion();
+  const rotateX = useSpring(0, { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(0, { stiffness: 200, damping: 20 });
+
+  // Mouse only: track the pointer for the glow and tilt the card toward it
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    e.currentTarget.style.setProperty("--x", `${x}px`);
+    e.currentTarget.style.setProperty("--y", `${y}px`);
+    if (reduceMotion) return;
+    rotateX.set((0.5 - y / box.height) * 8);
+    rotateY.set((x / box.width - 0.5) * 8);
+  };
+  const reset = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
 
   return (
-    <section id="projects" className="w-full py-16 px-6 text-white bg-black font-mono relative z-10 cursor-pointer">
-      <div className="max-w-7xl mx-auto">
-        <p className="text-purple-400 text-2xl mb-6">&lt;projects&gt;</p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
-          {visibleProjects.map((project, index) => (
             <motion.div
               onClick={() => window.open(project.link, "_blank", "noopener,noreferrer")}
-              key={index}
+              onPointerMove={move}
+              onPointerLeave={reset}
+              style={{ rotateX, rotateY, transformPerspective: 800 }}
               whileHover={{ scale: 1.02 }}
               initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0, transition: { duration: 0.5, delay: (index % 4) * 0.15 } }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
               className="group relative rounded-xl overflow-hidden backdrop-blur-md bg-white/5 border border-white/10 shadow-lg"
             >
               <img src={project.image} alt={project.title} className="w-full h-40 object-center" />
@@ -87,7 +101,26 @@ export default function Projects() {
                   View Project
                 </a>
               </div>
+              {/* Glow that follows the mouse */}
+              <div className="pointer-events-none absolute inset-0 hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[radial-gradient(240px_circle_at_var(--x)_var(--y),rgba(168,85,247,0.28),transparent_70%)]" />
             </motion.div>
+  );
+}
+
+export default function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const visibleProjects = showAll ? projects : projects.slice(0, 4);
+
+  return (
+    <section id="projects" className="w-full py-16 px-6 text-white bg-black font-mono relative z-10 cursor-pointer">
+      <div className="max-w-7xl mx-auto">
+        <Reveal>
+          <p className="text-purple-400 text-2xl mb-6">&lt;projects&gt;</p>
+        </Reveal>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
+          {visibleProjects.map((project, index) => (
+            <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
 
