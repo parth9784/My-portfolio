@@ -4,28 +4,28 @@ import { motion } from "framer-motion";
 const projects = [
   {
     title: "LeetAssist",
-    image: "leet.png",
+    image: "leet.webp",
     description:
       "Developed a Chrome extension for LeetCode that provides AI-powered hints, solutions, and complexity analysis to enhance the coding experience.",
     link: "https://github.com/parth9784/LeetExtension",
   },
   {
     title: "BlogBridge",
-    image: "bbl.png",
+    image: "bbl.webp",
     description:
       "Developed a full-stack blogging platform using the MERN stack, integrating intuitive UI with robust backend functionalities. Improved user engagement by 20% through enhanced navigation and responsive design.",
     link: "https://blogbridge-sand.vercel.app/",
   },
    {
     title: "News Classification Pipelines",
-    image: "newscla.png",
+    image: "newscla.webp",
     description:
       "Developed NLP pipelines to classify 50K+ news articles with up to 99% accuracy using ML and Word2Vec.",
     link: "https://github.com/parth9784/News_Classification_Pipelines",
   },
   {
     title: "Cover Letter Extension",
-    image: "covv.png",
+    image: "covv.webp",
     description:
       "Built a React + LangChain Chrome extension that auto-generates personalized cover letters using LLMs.",
     link: "https://github.com/parth9784/Cover-Letter-Extension",
@@ -33,7 +33,7 @@ const projects = [
  
   {
     title: "NewsPulse",
-    image: "new.png",
+    image: "new.webp",
     description:
       "Built a dynamic web application in React that fetches real-time news via REST APIs. Focused on delivering a clean, immersive UI to improve the overall reading experience and demonstrate efficient API integration.",
     link: "https://news-web-app-navy-gamma.vercel.app/",
@@ -103,9 +103,6 @@ export default function Projects() {
           )}
         </div>
 
-        <p className="text-center text-gray-400 text-sm mt-8 italic">
-          Innovation doesn’t stop here — exciting builds are on the way!
-        </p>
         <p className="text-purple-400 text-2xl mt-10">&lt;/projects&gt;</p>
       </div>
     </section>

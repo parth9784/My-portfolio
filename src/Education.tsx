@@ -27,7 +27,7 @@ export default function Education() {
                         <h3 className="text-lg font-semibold ml-1">Bennett University, Greater Noida</h3>
                         <span className="text-sm text-purple-300">B.Tech – Computer Science (Data Science) | 2022 – 2026</span>
                         <p className="mt-2 text-sm text-gray-400">
-                            CGPA: <span className="text-white font-medium">9.8</span>. Key coursework includes Data Structures, Machine Learning, NLP, and Full Stack Development.
+                            CGPA: <span className="text-white font-medium">9.58</span>. Key coursework includes Data Structures, Machine Learning, NLP, and Full Stack Development.
                             Awarded the <span className="text-purple-300 font-medium">Dean’s List</span> four times.
                         </p>
                     </motion.div>

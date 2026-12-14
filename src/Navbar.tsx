@@ -3,11 +3,13 @@ import { useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 
 export default function Navbar({
+    onScrollToAbout,
     onScrollToExperience,
     onScrollToProjects,
     onScrollToConnect,
     onScrollToHero,
 }: {
+    onScrollToAbout: () => void;
     onScrollToExperience: () => void;
     onScrollToProjects: () => void;
     onScrollToConnect: () => void;
@@ -17,6 +19,7 @@ export default function Navbar({
     const [isOpen, setIsOpen] = useState(false);
 
     const navLinks = [
+        { label: "About", onClick: onScrollToAbout },
         { label: "Experience", onClick: onScrollToExperience },
         { label: "Projects", onClick: onScrollToProjects },
         { label: "Connect", onClick: onScrollToConnect },
@@ -57,7 +60,7 @@ export default function Navbar({
                     </li>
                     <li>
                         <a
-                            href="https://drive.google.com/file/d/1NkkCWDTuUY11H6Lbgo1NAYsLGAEgqzQ3/view?usp=sharing"
+                            href="https://drive.google.com/file/d/1JaNFgeUAmLjq1ZgTQzBnFaY7nqmMIXdl/view"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="relative group overflow-hidden"

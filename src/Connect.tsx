@@ -1,4 +1,4 @@
-import { FaLinkedin, FaEnvelope, FaPhoneAlt, FaGithub } from "react-icons/fa";
+import { FaLinkedin, FaEnvelope, FaGithub } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 export default function Connect() {
@@ -36,10 +36,6 @@ export default function Connect() {
                             <FaEnvelope className="text-lg" />
                             <span>parthdadhich458@gmail.com</span>
                         </div>
-                        <div className="flex items-center gap-3 text-white font-medium text-base">
-                            <FaPhoneAlt className="text-lg" />
-                            <span>+91 9784010528</span>
-                        </div>
                     </div>
 
 
@@ -57,7 +53,7 @@ export default function Connect() {
                             },
                             {
                                 icon: <FaEnvelope className="text-2xl" />,
-                                href: "mailto:parthdadhich22@gmail.com",
+                                href: "mailto:parthdadhich458@gmail.com",
                                 label: "Email",
                             },
                         ].map((item, index) => (

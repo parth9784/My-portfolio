@@ -8,6 +8,7 @@ import Education from './Education';
 import Experience from './Experience';
 import Projects from './Projects';
 import Connect from './Connect';
+import Footer from './Footer';
 
 function App() {
   const aboutRef = useRef<HTMLDivElement>(null) as React.RefObject<HTMLDivElement>;
@@ -25,6 +26,7 @@ function App() {
     <div className="relative bg-gradient-to-b from-[#0a0a23] to-black min-h-screen scroll-smooth overflow-y-hidden">
       <Stars />
       <Navbar
+        onScrollToAbout={() => scrollToSection(aboutRef)}
         onScrollToExperience={() => scrollToSection(experienceRef)}
         onScrollToProjects={() => scrollToSection(projectsRef)}
         onScrollToConnect={() => scrollToSection(connectRef)}
@@ -40,12 +42,12 @@ function App() {
         <About />
       </section>
 
-      <section ref={educationRef}>
-        <Education />
-      </section>
-
       <section ref={experienceRef}>
         <Experience />
+      </section>
+
+      <section ref={educationRef}>
+        <Education />
       </section>
 
      
@@ -57,6 +59,8 @@ function App() {
       <section ref={connectRef}>
         <Connect />
       </section>
+
+      <Footer />
     </div>
   );
 }
