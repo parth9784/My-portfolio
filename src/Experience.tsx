@@ -1,6 +1,29 @@
-import { motion } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef, type ReactNode } from "react";
 import { FileText } from 'lucide-react';
+// A job on the route. It lights up once the line, drawn to 70% of the screen height, reaches it.
+function Stop({ children }: { children: ReactNode }) {
+    const ref = useRef<HTMLDivElement>(null);
+    const reached = useInView(ref, { margin: "100000px 0px -30% 0px" });
+    const lit = useReducedMotion() || reached;
+
+    return (
+        <div ref={ref} className="mb-12 relative">
+            <div
+                className={`absolute -left-[29px] top-2 w-3 h-3 rounded-full border-2 transition duration-500 ${lit
+                    ? "bg-purple-400 border-white scale-125 shadow-[0_0_14px_4px_rgba(168,85,247,0.7)]"
+                    : "bg-black border-purple-900"}`}
+            />
+            <div className={`transition-opacity duration-500 ${lit ? "opacity-100" : "opacity-40"}`}>{children}</div>
+        </div>
+    );
+}
+
 export default function Experience() {
+    const routeRef = useRef<HTMLDivElement>(null);
+    const reduceMotion = useReducedMotion();
+    const { scrollYProgress } = useScroll({ target: routeRef, offset: ["start 70%", "end 70%"] });
+    const headTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
     const timeline = [
         {
             title: "Devslane Training",
@@ -38,24 +61,28 @@ export default function Experience() {
                 {/* Opening Tag */}
                 <p className="text-purple-400 text-2xl mb-4">&lt;experience&gt;</p>
 
-                <div className="relative border-l-2 border-purple-600 pl-6">
-                    {[...timeline].reverse().map((item, index) => (
+                <div ref={routeRef} className="relative pl-6">
+                    {/* Faint track, with the travelled part drawn over it */}
+                    <div className="absolute left-0 top-0 h-full w-[2px] bg-purple-950" />
+                    <motion.div
+                        style={{ scaleY: reduceMotion ? 1 : scrollYProgress }}
+                        className="absolute left-0 top-0 h-full w-[2px] origin-top bg-purple-500"
+                    />
+                    {!reduceMotion && (
                         <motion.div
-                            key={index}
-                            initial={{ opacity: 0, x: -40 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.5, delay: index * 0.15 }}
-                            viewport={{ once: true }}
-                            className="mb-12 relative"
-                        >
-                            <div className="absolute -left-4 top-2 w-3 h-3 bg-purple-500 rounded-full border-2 border-white" />
+                            style={{ top: headTop }}
+                            className="absolute -left-[3px] w-2 h-2 rounded-full bg-white shadow-[0_0_12px_4px_rgba(168,85,247,0.9)]"
+                        />
+                    )}
 
+                    {[...timeline].reverse().map((item) => (
+                        <Stop key={item.title}>
                             <h3 className="text-lg text-white font-semibold ml-2">{item.title}</h3>
                             <span className="text-xs text-purple-300">{item.date} {item.link && <span><FileText onClick={() => {
                                 window.open(item.link, "_blank", "noopener,noreferrer");
                             }} size={16} className="inline-block ml-1 cursor-pointer" /></span>}</span>
                             {item.description && <p className="mt-2 text-sm text-gray-400 leading-relaxed">{item.description}</p>}
-                        </motion.div>
+                        </Stop>
                     ))}
                 </div>
 
